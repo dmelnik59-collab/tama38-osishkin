@@ -1,0 +1,1547 @@
+<!DOCTYPE html>
+<html lang="he" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>פרויקט תמ"א 38/2 | אוסישקין 27-29 רמת השרון</title>
+    <link href="https://fonts.googleapis.com/css2?family=Heebo:wght@300;400;500;600;700;800;900&family=Playfair+Display:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --gold: #C9A962;
+            --gold-light: #E8D5A3;
+            --gold-dark: #8B7335;
+            --charcoal: #1A1A1A;
+            --charcoal-light: #2D2D2D;
+            --cream: #F8F6F1;
+            --cream-dark: #EDE8DD;
+            --white: #FFFFFF;
+            --green-success: #2D5A3D;
+            --green-light: #4A8B5C;
+            --red-pending: #8B3D3D;
+            --red-light: #B85C5C;
+            --blue-future: #2D4A6D;
+            --blue-light: #4A7BA8;
+        }
+        
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            font-family: 'Heebo', sans-serif;
+            background: var(--cream);
+            color: var(--charcoal);
+            line-height: 1.6;
+            overflow-x: hidden;
+        }
+        
+        .playfair {
+            font-family: 'Playfair Display', serif;
+        }
+        
+        /* Header */
+        .header {
+            background: linear-gradient(135deg, var(--charcoal) 0%, var(--charcoal-light) 100%);
+            padding: 1.5rem 2rem;
+            position: sticky;
+            top: 0;
+            z-index: 100;
+            box-shadow: 0 4px 30px rgba(0,0,0,0.3);
+        }
+        
+        .header-content {
+            max-width: 1400px;
+            margin: 0 auto;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 1rem;
+        }
+        
+        .logo-section {
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+        }
+        
+        .gold-line {
+            width: 4px;
+            height: 50px;
+            background: linear-gradient(180deg, var(--gold) 0%, var(--gold-dark) 100%);
+        }
+        
+        .lawyer-info h1 {
+            font-size: 1.5rem;
+            color: var(--white);
+            font-weight: 700;
+            letter-spacing: 0.5px;
+        }
+        
+        .lawyer-info p {
+            font-size: 0.85rem;
+            color: var(--gold);
+            font-weight: 300;
+        }
+        
+        .status-badge-container {
+            text-align: center;
+        }
+        
+        .status-badge {
+            background: linear-gradient(135deg, var(--gold) 0%, var(--gold-dark) 100%);
+            color: var(--charcoal);
+            padding: 0.75rem 1.5rem;
+            font-weight: 600;
+            font-size: 0.9rem;
+            letter-spacing: 1px;
+            display: block;
+        }
+        
+        .status-subtitle {
+            font-size: 0.7rem;
+            color: rgba(255,255,255,0.6);
+            margin-top: 0.3rem;
+        }
+        
+        /* Hero Section */
+        .hero {
+            background: var(--charcoal);
+            padding: 4rem 2rem;
+            text-align: center;
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .hero::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: url("data:image/svg+xml,%3Csvg width='60' height='60' viewBox='0 0 60 60' xmlns='http://www.w3.org/2000/svg'%3E%3Cg fill='none' fill-rule='evenodd'%3E%3Cg fill='%23C9A962' fill-opacity='0.05'%3E%3Cpath d='M36 34v-4h-2v4h-4v2h4v4h2v-4h4v-2h-4zm0-30V0h-2v4h-4v2h4v4h2V6h4V4h-4zM6 34v-4H4v4H0v2h4v4h2v-4h4v-2H6zM6 4V0H4v4H0v2h4v4h2V6h4V4H6z'/%3E%3C/g%3E%3C/g%3E%3C/svg%3E");
+            opacity: 0.5;
+        }
+        
+        .hero-content {
+            position: relative;
+            z-index: 1;
+            max-width: 900px;
+            margin: 0 auto;
+        }
+        
+        .hero h2 {
+            font-family: 'Playfair Display', serif;
+            font-size: 3rem;
+            color: var(--white);
+            margin-bottom: 0.5rem;
+            font-weight: 400;
+            letter-spacing: 2px;
+        }
+        
+        .hero h3 {
+            font-size: 1.5rem;
+            color: var(--gold);
+            font-weight: 300;
+            margin-bottom: 1.5rem;
+            letter-spacing: 3px;
+        }
+        
+        /* Current State Label */
+        .current-state-label {
+            font-size: 0.8rem;
+            color: rgba(255,255,255,0.5);
+            text-transform: uppercase;
+            letter-spacing: 2px;
+            margin-top: 2rem;
+            margin-bottom: 1rem;
+        }
+        
+        /* Buildings Row - Two Buildings Side by Side */
+        .buildings-row {
+            display: flex;
+            justify-content: center;
+            gap: 2rem;
+            flex-wrap: wrap;
+        }
+        
+        .building-hero-box {
+            background: rgba(255,255,255,0.08);
+            border: 1px solid rgba(255,255,255,0.2);
+            padding: 1.5rem 2.5rem;
+            text-align: center;
+            min-width: 200px;
+        }
+        
+        .building-hero-title {
+            font-size: 1.3rem;
+            font-weight: 600;
+            color: var(--white);
+            margin-bottom: 0.5rem;
+        }
+        
+        .building-hero-stats {
+            font-size: 0.9rem;
+            color: rgba(255,255,255,0.7);
+        }
+        
+        .building-hero-stats .separator {
+            margin: 0 0.5rem;
+            color: var(--gold);
+        }
+        
+        /* Arrow Down */
+        .arrow-down {
+            color: var(--gold);
+            font-size: 2rem;
+            margin: 1.5rem 0;
+            animation: arrowBounce 1.5s infinite;
+        }
+        
+        @keyframes arrowBounce {
+            0%, 100% { opacity: 0.5; transform: translateY(0); }
+            50% { opacity: 1; transform: translateY(5px); }
+        }
+        
+        /* Future Box */
+        .future-box {
+            background: rgba(201, 169, 98, 0.15);
+            border: 2px solid var(--gold);
+            padding: 1.5rem 3rem;
+            text-align: center;
+        }
+        
+        .future-label {
+            font-size: 0.8rem;
+            color: var(--gold);
+            text-transform: uppercase;
+            letter-spacing: 2px;
+            margin-bottom: 1rem;
+        }
+        
+        .future-stats {
+            display: flex;
+            justify-content: center;
+            gap: 2.5rem;
+            flex-wrap: wrap;
+        }
+        
+        .future-stat {
+            text-align: center;
+        }
+        
+        .future-stat-value {
+            font-size: 2rem;
+            font-weight: 700;
+            color: var(--gold);
+        }
+        
+        .future-stat-label {
+            font-size: 0.75rem;
+            color: rgba(255,255,255,0.6);
+        }
+        
+        @media (max-width: 500px) {
+            .buildings-row {
+                flex-direction: column;
+                align-items: center;
+            }
+            
+            .building-hero-box {
+                width: 100%;
+                max-width: 280px;
+            }
+        }
+        
+        /* Main Container */
+        .main-container {
+            max-width: 1400px;
+            margin: 0 auto;
+            padding: 3rem 2rem;
+        }
+        
+        /* Timeline Section */
+        .timeline-section {
+            background: var(--white);
+            border-radius: 0;
+            padding: 3rem;
+            margin-bottom: 3rem;
+            box-shadow: 0 10px 60px rgba(0,0,0,0.08);
+            position: relative;
+        }
+        
+        .timeline-section::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            right: 0;
+            width: 5px;
+            height: 100%;
+            background: linear-gradient(180deg, var(--gold) 0%, var(--gold-dark) 100%);
+        }
+        
+        .section-title {
+            font-family: 'Playfair Display', serif;
+            font-size: 1.8rem;
+            color: var(--charcoal);
+            margin-bottom: 2rem;
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+        }
+        
+        .section-title::after {
+            content: '';
+            flex: 1;
+            height: 1px;
+            background: linear-gradient(90deg, var(--gold) 0%, transparent 100%);
+        }
+        
+        /* Scroll Indicator */
+        .scroll-wrapper {
+            position: relative;
+        }
+        
+        .scroll-indicator {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 0.5rem;
+            padding: 0.75rem 1.5rem;
+            background: linear-gradient(135deg, var(--gold) 0%, var(--gold-dark) 100%);
+            color: var(--charcoal);
+            font-size: 0.85rem;
+            font-weight: 600;
+            margin-bottom: 1rem;
+            animation: bounce 2s infinite;
+        }
+        
+        .scroll-indicator svg {
+            width: 20px;
+            height: 20px;
+        }
+        
+        @keyframes bounce {
+            0%, 20%, 50%, 80%, 100% { transform: translateX(0); }
+            40% { transform: translateX(-10px); }
+            60% { transform: translateX(-5px); }
+        }
+        
+        /* Progress Timeline */
+        .timeline-container {
+            overflow-x: auto;
+            padding: 1rem 0 2rem;
+            cursor: grab;
+            scrollbar-width: thin;
+            scrollbar-color: var(--gold) var(--cream-dark);
+        }
+        
+        .timeline-container::-webkit-scrollbar {
+            height: 8px;
+        }
+        
+        .timeline-container::-webkit-scrollbar-track {
+            background: var(--cream-dark);
+        }
+        
+        .timeline-container::-webkit-scrollbar-thumb {
+            background: var(--gold);
+            border-radius: 4px;
+        }
+        
+        .timeline-container:active {
+            cursor: grabbing;
+        }
+        
+        .timeline {
+            display: flex;
+            justify-content: space-between;
+            min-width: 1100px;
+            position: relative;
+            padding: 0 2rem;
+        }
+        
+        .timeline::before {
+            content: '';
+            position: absolute;
+            top: 30px;
+            left: 2rem;
+            right: 2rem;
+            height: 4px;
+            background: var(--cream-dark);
+            z-index: 0;
+        }
+        
+        .timeline::after {
+            content: '';
+            position: absolute;
+            top: 30px;
+            left: 2rem;
+            width: 28%;
+            height: 4px;
+            background: linear-gradient(90deg, var(--gold) 0%, var(--gold-light) 100%);
+            z-index: 1;
+        }
+        
+        .timeline-step {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            position: relative;
+            z-index: 2;
+            flex: 1;
+        }
+        
+        .step-circle {
+            width: 60px;
+            height: 60px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: 700;
+            font-size: 1.1rem;
+            margin-bottom: 1rem;
+            transition: all 0.3s ease;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.1);
+        }
+        
+        .step-circle.completed {
+            background: linear-gradient(135deg, var(--green-success) 0%, var(--green-light) 100%);
+            color: var(--white);
+        }
+        
+        .step-circle.current {
+            background: linear-gradient(135deg, var(--gold) 0%, var(--gold-dark) 100%);
+            color: var(--charcoal);
+            animation: pulse 2s infinite;
+            box-shadow: 0 0 0 0 rgba(201, 169, 98, 0.7);
+        }
+        
+        @keyframes pulse {
+            0% { box-shadow: 0 0 0 0 rgba(201, 169, 98, 0.7); }
+            70% { box-shadow: 0 0 0 15px rgba(201, 169, 98, 0); }
+            100% { box-shadow: 0 0 0 0 rgba(201, 169, 98, 0); }
+        }
+        
+        .step-circle.pending {
+            background: var(--cream-dark);
+            color: #999;
+            border: 2px solid #ddd;
+        }
+        
+        .step-label {
+            font-size: 0.75rem;
+            font-weight: 600;
+            color: var(--charcoal);
+            text-align: center;
+            max-width: 80px;
+        }
+        
+        .step-status {
+            font-size: 0.65rem;
+            color: #999;
+            margin-top: 0.3rem;
+        }
+        
+        /* Legal Requirements - Two Buildings */
+        .legal-section {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 2rem;
+            margin-bottom: 3rem;
+        }
+        
+        @media (max-width: 900px) {
+            .legal-section {
+                grid-template-columns: 1fr;
+            }
+        }
+        
+        .building-card {
+            background: var(--white);
+            position: relative;
+            box-shadow: 0 10px 60px rgba(0,0,0,0.08);
+            overflow: hidden;
+        }
+        
+        .building-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            right: 0;
+            width: 5px;
+            height: 100%;
+            background: linear-gradient(180deg, var(--gold) 0%, var(--gold-dark) 100%);
+        }
+        
+        .building-header {
+            background: var(--charcoal);
+            padding: 1.5rem 2rem;
+            position: relative;
+        }
+        
+        .building-header h3 {
+            font-family: 'Playfair Display', serif;
+            font-size: 1.5rem;
+            color: var(--white);
+            margin-bottom: 0.3rem;
+        }
+        
+        .building-header p {
+            color: var(--gold);
+            font-size: 0.85rem;
+        }
+        
+        .building-body {
+            padding: 2rem;
+        }
+        
+        /* Comparison Grid - Current vs Future */
+        .comparison-section {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 1rem;
+            margin-bottom: 2rem;
+        }
+        
+        .comparison-box {
+            padding: 1.5rem;
+            text-align: center;
+        }
+        
+        .comparison-box.current {
+            background: var(--cream);
+            border-right: 3px solid #999;
+        }
+        
+        .comparison-box.future {
+            background: linear-gradient(135deg, rgba(45, 74, 109, 0.1) 0%, rgba(74, 123, 168, 0.1) 100%);
+            border-right: 3px solid var(--blue-future);
+        }
+        
+        .comparison-label {
+            font-size: 0.7rem;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            margin-bottom: 0.5rem;
+        }
+        
+        .comparison-box.current .comparison-label {
+            color: #666;
+        }
+        
+        .comparison-box.future .comparison-label {
+            color: var(--blue-future);
+        }
+        
+        .comparison-value {
+            font-size: 2rem;
+            font-weight: 700;
+        }
+        
+        .comparison-box.current .comparison-value {
+            color: #666;
+        }
+        
+        .comparison-box.future .comparison-value {
+            color: var(--blue-future);
+        }
+        
+        .comparison-sub {
+            font-size: 0.75rem;
+            color: #999;
+        }
+        
+        /* Current Only Section - for building cards */
+        .current-only-section {
+            display: flex;
+            justify-content: center;
+            margin-bottom: 1.5rem;
+        }
+        
+        .current-only-box {
+            background: var(--cream);
+            border: 2px solid var(--gold);
+            padding: 1.5rem 3rem;
+            text-align: center;
+        }
+        
+        .current-only-label {
+            font-size: 0.75rem;
+            color: var(--gold-dark);
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            margin-bottom: 0.5rem;
+        }
+        
+        .current-only-value {
+            font-size: 2.5rem;
+            font-weight: 700;
+            color: var(--charcoal);
+        }
+        
+        .current-only-sub {
+            font-size: 0.85rem;
+            color: #666;
+        }
+        
+        .arrow-container {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.5rem;
+            color: var(--gold);
+            grid-column: 1 / -1;
+            margin: -0.5rem 0;
+        }
+        
+        .stats-grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 1rem;
+            margin-bottom: 2rem;
+        }
+        
+        .stat-item {
+            text-align: center;
+            padding: 1rem;
+            background: var(--cream);
+            border-right: 3px solid var(--gold);
+        }
+        
+        .stat-value {
+            font-size: 1.5rem;
+            font-weight: 700;
+            color: var(--charcoal);
+        }
+        
+        .stat-label {
+            font-size: 0.7rem;
+            color: #666;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+        }
+        
+        /* Progress Bars */
+        .progress-section {
+            margin-bottom: 1.5rem;
+        }
+        
+        .progress-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 0.5rem;
+        }
+        
+        .progress-title {
+            font-weight: 600;
+            font-size: 0.9rem;
+        }
+        
+        .progress-value {
+            font-weight: 700;
+            font-size: 1.1rem;
+        }
+        
+        .progress-value.success {
+            color: var(--green-success);
+        }
+        
+        .progress-bar-container {
+            height: 12px;
+            background: var(--cream-dark);
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .progress-bar {
+            height: 100%;
+            transition: width 1s ease;
+            position: relative;
+        }
+        
+        .progress-bar.success {
+            background: linear-gradient(90deg, var(--green-success) 0%, var(--green-light) 100%);
+        }
+        
+        .progress-threshold {
+            position: absolute;
+            top: 0;
+            height: 100%;
+            width: 2px;
+            background: var(--charcoal);
+            z-index: 2;
+        }
+        
+        .threshold-label {
+            position: absolute;
+            top: -18px;
+            transform: translateX(-50%);
+            font-size: 0.65rem;
+            color: #666;
+            white-space: nowrap;
+        }
+        
+        .progress-details {
+            display: flex;
+            justify-content: space-between;
+            font-size: 0.75rem;
+            color: #666;
+            margin-top: 0.5rem;
+        }
+        
+        .status-indicator {
+            display: inline-flex;
+            align-items: center;
+            gap: 0.5rem;
+            padding: 0.5rem 1rem;
+            font-size: 0.8rem;
+            font-weight: 600;
+            margin-top: 1rem;
+        }
+        
+        .status-indicator.success {
+            background: rgba(45, 90, 61, 0.1);
+            color: var(--green-success);
+        }
+        
+        .status-indicator.pending {
+            background: rgba(139, 61, 61, 0.1);
+            color: var(--red-pending);
+        }
+        
+        /* Unit Map */
+        .unit-map {
+            background: var(--cream);
+            padding: 1rem;
+            margin-top: 1.5rem;
+        }
+        
+        .map-title {
+            font-size: 0.75rem;
+            color: #666;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            margin-bottom: 0.5rem;
+            text-align: center;
+        }
+        
+        .map-legend {
+            display: flex;
+            justify-content: center;
+            gap: 1.5rem;
+            margin-bottom: 1rem;
+            padding-bottom: 0.75rem;
+            border-bottom: 1px dashed #ddd;
+        }
+        
+        .legend-item-inline {
+            display: flex;
+            align-items: center;
+            gap: 0.4rem;
+            font-size: 0.75rem;
+            color: #666;
+        }
+        
+        .legend-dot {
+            width: 14px;
+            height: 14px;
+            border-radius: 2px;
+        }
+        
+        .legend-dot.signed {
+            background: linear-gradient(135deg, var(--green-success) 0%, var(--green-light) 100%);
+        }
+        
+        .legend-dot.pending {
+            background: linear-gradient(135deg, var(--red-pending) 0%, var(--red-light) 100%);
+        }
+        
+        .floor-row {
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+            margin-bottom: 0.5rem;
+            justify-content: center;
+        }
+        
+        .floor-label {
+            width: 60px;
+            font-size: 0.7rem;
+            color: #999;
+            text-align: left;
+        }
+        
+        .unit-box {
+            width: 38px;
+            height: 32px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 0.7rem;
+            font-weight: 600;
+            transition: all 0.2s ease;
+            cursor: default;
+        }
+        
+        .unit-box:hover {
+            transform: scale(1.1);
+            z-index: 10;
+        }
+        
+        .unit-box.signed {
+            background: linear-gradient(135deg, var(--green-success) 0%, var(--green-light) 100%);
+            color: var(--white);
+        }
+        
+        .unit-box.pending {
+            background: linear-gradient(135deg, var(--red-pending) 0%, var(--red-light) 100%);
+            color: var(--white);
+        }
+        
+        .unit-box.commercial {
+            border-radius: 0;
+        }
+        
+        .shop-row {
+            display: flex;
+            gap: 0.3rem;
+            justify-content: center;
+            margin-top: 0.5rem;
+            padding-top: 0.5rem;
+            border-top: 1px dashed #ccc;
+        }
+        
+        .unit-box.shop {
+            width: 32px;
+            height: 26px;
+            font-size: 0.6rem;
+        }
+        
+        /* Developer Section */
+        .developer-section {
+            background: var(--white);
+            position: relative;
+            box-shadow: 0 10px 60px rgba(0,0,0,0.08);
+            margin-bottom: 3rem;
+        }
+        
+        .developer-section::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            right: 0;
+            width: 5px;
+            height: 100%;
+            background: linear-gradient(180deg, var(--gold) 0%, var(--gold-dark) 100%);
+        }
+        
+        .developer-header {
+            background: linear-gradient(135deg, var(--charcoal) 0%, var(--charcoal-light) 100%);
+            padding: 2rem 3rem;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 1rem;
+        }
+        
+        .developer-name h3 {
+            font-family: 'Playfair Display', serif;
+            font-size: 2rem;
+            color: var(--white);
+            letter-spacing: 2px;
+        }
+        
+        .developer-name p {
+            color: var(--gold);
+            font-size: 0.9rem;
+        }
+        
+        .developer-stats {
+            display: flex;
+            gap: 2rem;
+        }
+        
+        .dev-stat {
+            text-align: center;
+        }
+        
+        .dev-stat-value {
+            font-size: 1.5rem;
+            font-weight: 700;
+            color: var(--gold);
+        }
+        
+        .dev-stat-label {
+            font-size: 0.7rem;
+            color: rgba(255,255,255,0.6);
+            text-transform: uppercase;
+        }
+        
+        /* Offer Disclaimer */
+        .offer-disclaimer {
+            background: linear-gradient(135deg, #FFF3CD 0%, #FFE69C 100%);
+            border-right: 4px solid #FFC107;
+            padding: 1rem 2rem;
+            margin: 0;
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+        }
+        
+        .offer-disclaimer-icon {
+            font-size: 1.5rem;
+        }
+        
+        .offer-disclaimer-text {
+            font-size: 0.9rem;
+            color: #664D03;
+        }
+        
+        .offer-disclaimer-text strong {
+            display: block;
+            margin-bottom: 0.2rem;
+        }
+        
+        .developer-body {
+            padding: 3rem;
+        }
+        
+        .offer-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 2rem;
+        }
+        
+        .offer-card {
+            background: var(--cream);
+            padding: 2rem;
+            border-right: 4px solid var(--gold);
+        }
+        
+        .offer-card h4 {
+            font-family: 'Playfair Display', serif;
+            font-size: 1.2rem;
+            color: var(--charcoal);
+            margin-bottom: 1.5rem;
+            padding-bottom: 0.75rem;
+            border-bottom: 1px solid var(--gold-light);
+        }
+        
+        .offer-list {
+            list-style: none;
+        }
+        
+        .offer-list li {
+            padding: 0.6rem 0;
+            font-size: 0.9rem;
+            color: #444;
+            border-bottom: 1px solid rgba(0,0,0,0.05);
+            padding-right: 1.5rem;
+            position: relative;
+        }
+        
+        .offer-list li::before {
+            content: '◆';
+            position: absolute;
+            right: 0;
+            color: var(--gold);
+            font-size: 0.6rem;
+            top: 0.8rem;
+        }
+        
+        .offer-list li:last-child {
+            border-bottom: none;
+        }
+        
+        /* Note Section */
+        .note-section {
+            background: linear-gradient(135deg, #FFF9E6 0%, #FFF5D6 100%);
+            border-right: 4px solid var(--gold);
+            padding: 1.5rem 2rem;
+            margin-bottom: 3rem;
+        }
+        
+        .note-title {
+            font-weight: 700;
+            color: var(--gold-dark);
+            margin-bottom: 0.5rem;
+        }
+        
+        .note-text {
+            font-size: 0.9rem;
+            color: #666;
+        }
+        
+        /* Legend */
+        .legend {
+            display: flex;
+            justify-content: center;
+            gap: 3rem;
+            padding: 2rem;
+            background: var(--cream-dark);
+        }
+        
+        .legend-item {
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+            font-size: 0.85rem;
+        }
+        
+        .legend-box {
+            width: 20px;
+            height: 20px;
+        }
+        
+        .legend-box.signed {
+            background: linear-gradient(135deg, var(--green-success) 0%, var(--green-light) 100%);
+        }
+        
+        .legend-box.pending {
+            background: linear-gradient(135deg, var(--red-pending) 0%, var(--red-light) 100%);
+        }
+        
+        /* Footer */
+        .footer {
+            background: var(--charcoal);
+            padding: 2rem;
+            text-align: center;
+        }
+        
+        .footer p {
+            color: rgba(255,255,255,0.5);
+            font-size: 0.85rem;
+        }
+        
+        .footer .gold {
+            color: var(--gold);
+        }
+        
+        /* Responsive */
+        @media (max-width: 768px) {
+            .hero h2 {
+                font-size: 2rem;
+            }
+            
+            .hero h3 {
+                font-size: 1.2rem;
+            }
+            
+            .hero-detail-value {
+                font-size: 2rem;
+            }
+            
+            .section-title {
+                font-size: 1.4rem;
+            }
+            
+            .developer-header {
+                flex-direction: column;
+                text-align: center;
+            }
+            
+            .stats-grid {
+                grid-template-columns: 1fr;
+            }
+            
+            .scroll-indicator {
+                display: flex;
+            }
+        }
+        
+        @media (min-width: 1200px) {
+            .scroll-indicator {
+                display: none;
+            }
+        }
+    </style>
+</head>
+<body>
+    
+    <!-- Header -->
+    <header class="header">
+        <div class="header-content">
+            <div class="logo-section">
+                <div class="gold-line"></div>
+                <div class="lawyer-info">
+                    <h1>עו"ד דוד מלניק</h1>
+                    <p>משרד עורכי דין ונוטריונים</p>
+                </div>
+            </div>
+            <div class="status-badge-container">
+                <span class="status-badge">בדיקות יזם ומו"מ להסכם</span>
+                <div class="status-subtitle">שלב בפרויקט</div>
+            </div>
+        </div>
+    </header>
+    
+    <!-- Hero Section -->
+    <section class="hero">
+        <div class="hero-content">
+            <h2 class="playfair">פרויקט תמ"א 38/2</h2>
+            <h3>הריסה ובנייה</h3>
+            <p style="color: rgba(255,255,255,0.7); font-size: 1.1rem;">אוסישקין 27-29, רמת השרון</p>
+            <p style="color: var(--gold); font-size: 0.9rem; margin-top: 0.5rem;">גוש 6418 | חלקות 206 + 226</p>
+            
+            <!-- Current State: Two Buildings Side by Side -->
+            <div class="current-state-label">מצב קיים</div>
+            <div class="buildings-row">
+                <div class="building-hero-box">
+                    <div class="building-hero-title">אוסישקין 27</div>
+                    <div class="building-hero-stats">
+                        <span>12 דירות</span>
+                        <span class="separator">|</span>
+                        <span>5 חנויות</span>
+                    </div>
+                </div>
+                
+                <div class="building-hero-box">
+                    <div class="building-hero-title">אוסישקין 29</div>
+                    <div class="building-hero-stats">
+                        <span>12 דירות</span>
+                        <span class="separator">|</span>
+                        <span>3 חנויות</span>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Arrow Down -->
+            <div class="arrow-down">↓</div>
+            
+            <!-- Future State: One Building -->
+            <div class="future-box">
+                <div class="future-label">מצב מתוכנן</div>
+                <div class="future-stats">
+                    <div class="future-stat">
+                        <div class="future-stat-value">1</div>
+                        <div class="future-stat-label">בניין חדש</div>
+                    </div>
+                    <div class="future-stat">
+                        <div class="future-stat-value">10</div>
+                        <div class="future-stat-label">קומות</div>
+                    </div>
+                    <div class="future-stat">
+                        <div class="future-stat-value">~76</div>
+                        <div class="future-stat-label">יחידות</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+    
+    <!-- Main Container -->
+    <main class="main-container">
+        
+        <!-- Timeline Section -->
+        <section class="timeline-section">
+            <h3 class="section-title">התקדמות הפרויקט</h3>
+            
+            <div class="scroll-wrapper">
+                <div class="scroll-indicator">
+                    <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M7 16l-4-4m0 0l4-4m-4 4h18" />
+                    </svg>
+                    <span>גלול לצפייה בכל השלבים</span>
+                    <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17 8l4 4m0 0l-4 4m4-4H3" />
+                    </svg>
+                </div>
+                
+                <div class="timeline-container">
+                    <div class="timeline">
+                        <div class="timeline-step">
+                            <div class="step-circle completed">✓</div>
+                            <div class="step-label">בחירת יזם</div>
+                            <div class="step-status">הושלם</div>
+                        </div>
+                        <div class="timeline-step">
+                            <div class="step-circle completed">✓</div>
+                            <div class="step-label">Non-Shop</div>
+                            <div class="step-status">הושלם</div>
+                        </div>
+                        <div class="timeline-step">
+                            <div class="step-circle current">3</div>
+                            <div class="step-label">בדיקות יזם</div>
+                            <div class="step-status">כעת</div>
+                        </div>
+                        <div class="timeline-step">
+                            <div class="step-circle current">4</div>
+                            <div class="step-label">מו"מ להסכם</div>
+                            <div class="step-status">כעת</div>
+                        </div>
+                        <div class="timeline-step">
+                            <div class="step-circle pending">5</div>
+                            <div class="step-label">הסכם מחייב</div>
+                            <div class="step-status">—</div>
+                        </div>
+                        <div class="timeline-step">
+                            <div class="step-circle pending">6</div>
+                            <div class="step-label">בקשה להיתר</div>
+                            <div class="step-status">—</div>
+                        </div>
+                        <div class="timeline-step">
+                            <div class="step-circle pending">7</div>
+                            <div class="step-label">היתר בנייה</div>
+                            <div class="step-status">—</div>
+                        </div>
+                        <div class="timeline-step">
+                            <div class="step-circle pending">8</div>
+                            <div class="step-label">פינוי</div>
+                            <div class="step-status">—</div>
+                        </div>
+                        <div class="timeline-step">
+                            <div class="step-circle pending">9</div>
+                            <div class="step-label">הריסה</div>
+                            <div class="step-status">—</div>
+                        </div>
+                        <div class="timeline-step">
+                            <div class="step-circle pending">10</div>
+                            <div class="step-label">בנייה</div>
+                            <div class="step-status">—</div>
+                        </div>
+                        <div class="timeline-step">
+                            <div class="step-circle pending">11</div>
+                            <div class="step-label">מסירה</div>
+                            <div class="step-status">—</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+        
+        <!-- Legal Requirements - Two Buildings -->
+        <section class="legal-section">
+            
+            <!-- Building 29 -->
+            <div class="building-card">
+                <div class="building-header">
+                    <h3>אוסישקין 29</h3>
+                    <p>גוש 6418 | חלקה 206</p>
+                </div>
+                <div class="building-body">
+                    
+                    <div class="current-only-section">
+                        <div class="current-only-box">
+                            <div class="current-only-label">מצב קיים</div>
+                            <div class="current-only-value">15</div>
+                            <div class="current-only-sub">יחידות | 3 קומות</div>
+                        </div>
+                    </div>
+                    
+                    <div class="stats-grid">
+                        <div class="stat-item">
+                            <div class="stat-value">12+3</div>
+                            <div class="stat-label">דירות + חנויות</div>
+                        </div>
+                        <div class="stat-item">
+                            <div class="stat-value">11</div>
+                            <div class="stat-label">חתמו Non-Shop</div>
+                        </div>
+                    </div>
+                    
+                    <div class="progress-section">
+                        <div class="progress-header">
+                            <span class="progress-title">רוב יחידות</span>
+                            <span class="progress-value success">73.3%</span>
+                        </div>
+                        <div class="progress-bar-container">
+                            <div class="progress-bar success" style="width: 73.3%"></div>
+                            <div class="progress-threshold" style="left: 66.67%">
+                                <span class="threshold-label">נדרש 66.67%</span>
+                            </div>
+                        </div>
+                        <div class="progress-details">
+                            <span>11 מתוך 15 יחידות</span>
+                            <span>נדרש: 10 יחידות</span>
+                        </div>
+                    </div>
+                    
+                    <div class="progress-section">
+                        <div class="progress-header">
+                            <span class="progress-title">רוב חלקים ברכוש המשותף</span>
+                            <span class="progress-value success">82.3%</span>
+                        </div>
+                        <div class="progress-bar-container">
+                            <div class="progress-bar success" style="width: 82.3%"></div>
+                            <div class="progress-threshold" style="left: 66.67%">
+                                <span class="threshold-label">נדרש 66.67%</span>
+                            </div>
+                        </div>
+                        <div class="progress-details">
+                            <span>466 מתוך 566 חלקים</span>
+                            <span>נדרש: 378 חלקים</span>
+                        </div>
+                    </div>
+                    
+                    <div class="status-indicator success">
+                        ✓ עומד בדרישות הרוב החוקי
+                    </div>
+                    
+                    <div class="unit-map">
+                        <div class="map-title">מפת יחידות - מצב קיים</div>
+                        <div class="map-legend">
+                            <div class="legend-item-inline"><div class="legend-dot signed"></div><span>חתם</span></div>
+                            <div class="legend-item-inline"><div class="legend-dot pending"></div><span>טרם חתם</span></div>
+                        </div>
+                        <div class="floor-row">
+                            <span class="floor-label">קומה 3</span>
+                            <div class="unit-box signed">11</div>
+                            <div class="unit-box signed">12</div>
+                            <div class="unit-box signed">13</div>
+                            <div class="unit-box signed">14</div>
+                        </div>
+                        <div class="floor-row">
+                            <span class="floor-label">קומה 2</span>
+                            <div class="unit-box signed">8</div>
+                            <div class="unit-box signed">9</div>
+                            <div class="unit-box signed">10</div>
+                            <div class="unit-box signed">15</div>
+                        </div>
+                        <div class="floor-row">
+                            <span class="floor-label">קומה 1</span>
+                            <div class="unit-box signed">4</div>
+                            <div class="unit-box signed">5</div>
+                            <div class="unit-box pending">6</div>
+                            <div class="unit-box signed">7</div>
+                        </div>
+                        <div class="shop-row">
+                            <span class="floor-label">חנויות</span>
+                            <div class="unit-box shop pending">1</div>
+                            <div class="unit-box shop pending">2</div>
+                            <div class="unit-box shop pending">3</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Building 27 -->
+            <div class="building-card">
+                <div class="building-header">
+                    <h3>אוסישקין 27</h3>
+                    <p>גוש 6418 | חלקה 226</p>
+                </div>
+                <div class="building-body">
+                    
+                    <div class="current-only-section">
+                        <div class="current-only-box">
+                            <div class="current-only-label">מצב קיים</div>
+                            <div class="current-only-value">17</div>
+                            <div class="current-only-sub">יחידות | 3 קומות</div>
+                        </div>
+                    </div>
+                    
+                    <div class="stats-grid">
+                        <div class="stat-item">
+                            <div class="stat-value">12+5</div>
+                            <div class="stat-label">דירות + חנויות</div>
+                        </div>
+                        <div class="stat-item">
+                            <div class="stat-value">12</div>
+                            <div class="stat-label">חתמו Non-Shop</div>
+                        </div>
+                    </div>
+                    
+                    <div class="progress-section">
+                        <div class="progress-header">
+                            <span class="progress-title">רוב יחידות</span>
+                            <span class="progress-value success">70.6%</span>
+                        </div>
+                        <div class="progress-bar-container">
+                            <div class="progress-bar success" style="width: 70.6%"></div>
+                            <div class="progress-threshold" style="left: 66.67%">
+                                <span class="threshold-label">נדרש 66.67%</span>
+                            </div>
+                        </div>
+                        <div class="progress-details">
+                            <span>12 מתוך 17 יחידות</span>
+                            <span>נדרש: 12 יחידות</span>
+                        </div>
+                    </div>
+                    
+                    <div class="progress-section">
+                        <div class="progress-header">
+                            <span class="progress-title">רוב חלקים ברכוש המשותף</span>
+                            <span class="progress-value success">73.7%</span>
+                        </div>
+                        <div class="progress-bar-container">
+                            <div class="progress-bar success" style="width: 73.7%"></div>
+                            <div class="progress-threshold" style="left: 66.67%">
+                                <span class="threshold-label">נדרש 66.67%</span>
+                            </div>
+                        </div>
+                        <div class="progress-details">
+                            <span>538 מתוך 730 חלקים</span>
+                            <span>נדרש: 487 חלקים</span>
+                        </div>
+                    </div>
+                    
+                    <div class="status-indicator success">
+                        ✓ עומד בדרישות הרוב החוקי
+                    </div>
+                    
+                    <div class="unit-map">
+                        <div class="map-title">מפת יחידות - מצב קיים</div>
+                        <div class="map-legend">
+                            <div class="legend-item-inline"><div class="legend-dot signed"></div><span>חתם</span></div>
+                            <div class="legend-item-inline"><div class="legend-dot pending"></div><span>טרם חתם</span></div>
+                        </div>
+                        <div class="floor-row">
+                            <span class="floor-label">קומה 3</span>
+                            <div class="unit-box signed">10</div>
+                            <div class="unit-box pending">11</div>
+                            <div class="unit-box signed">16</div>
+                            <div class="unit-box signed">17</div>
+                        </div>
+                        <div class="floor-row">
+                            <span class="floor-label">קומה 2</span>
+                            <div class="unit-box signed">8</div>
+                            <div class="unit-box pending">9</div>
+                            <div class="unit-box signed">14</div>
+                            <div class="unit-box signed">15</div>
+                        </div>
+                        <div class="floor-row">
+                            <span class="floor-label">קומה 1</span>
+                            <div class="unit-box signed">6</div>
+                            <div class="unit-box signed">7</div>
+                            <div class="unit-box signed">12</div>
+                            <div class="unit-box signed">13</div>
+                        </div>
+                        <div class="shop-row">
+                            <span class="floor-label">חנויות</span>
+                            <div class="unit-box shop pending">1</div>
+                            <div class="unit-box shop pending">2</div>
+                            <div class="unit-box shop signed">3</div>
+                            <div class="unit-box shop pending">4</div>
+                            <div class="unit-box shop signed">5</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+        </section>
+        
+        <!-- Developer Section -->
+        <section class="developer-section">
+            <div class="developer-header">
+                <div class="developer-name">
+                    <h3>BOULEVARD</h3>
+                    <p>בולווארד ג'נסיס בע"מ | התחדשות עירונית</p>
+                </div>
+                <div class="developer-stats">
+                    <div class="dev-stat">
+                        <div class="dev-stat-value">15+</div>
+                        <div class="dev-stat-label">היתרי בנייה</div>
+                    </div>
+                    <div class="dev-stat">
+                        <div class="dev-stat-value">55+</div>
+                        <div class="dev-stat-label">פרויקטים</div>
+                    </div>
+                    <div class="dev-stat">
+                        <div class="dev-stat-value">2015</div>
+                        <div class="dev-stat-label">שנת הקמה</div>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Offer Disclaimer -->
+            <div class="offer-disclaimer">
+                <div class="offer-disclaimer-icon">⚠️</div>
+                <div class="offer-disclaimer-text">
+                    <strong>הצעת היזם בלבד</strong>
+                    המידע להלן מבוסס על הצעת היזם. רק הסכם חתום יהווה מסמך מחייב.
+                </div>
+            </div>
+            
+            <div class="developer-body">
+                <div class="offer-grid">
+                    <div class="offer-card">
+                        <h4>דירות מגורים</h4>
+                        <ul class="offer-list">
+                            <li>תוספת 12 מ"ר לדירה קיימת</li>
+                            <li>מרפסת שמש 14 מ"ר</li>
+                            <li>חניה תת קרקעית קונבנציונלית</li>
+                            <li>חניה נוספת מעל רווחיות 16%</li>
+                            <li>מחסן 4-6 מ"ר</li>
+                            <li>עליית קומה אחת לפחות</li>
+                            <li>שמירה על כיווני אוויר</li>
+                        </ul>
+                    </div>
+                    <div class="offer-card">
+                        <h4>יחידות מסחר</h4>
+                        <ul class="offer-list">
+                            <li>תוספת 20% מהשטח הקיים</li>
+                            <li>מיקום זהה בחזית לרחוב</li>
+                            <li>חניה תת קרקעית קונבנציונלית</li>
+                        </ul>
+                    </div>
+                    <div class="offer-card">
+                        <h4>הטבות כספיות</h4>
+                        <ul class="offer-list">
+                            <li>10% הנחה בשדרוג המפרט</li>
+                            <li>5% הנחה + זכות ראשונים בדירת יזם</li>
+                            <li>שובר שדרוגים 5,000 ₪</li>
+                            <li>ועד בית 24 חודשים עד 400 ₪</li>
+                        </ul>
+                    </div>
+                    <div class="offer-card">
+                        <h4>ערבויות ושירותים</h4>
+                        <ul class="offer-list">
+                            <li>דמי שכירות ריאליים</li>
+                            <li>ערבויות: חוק מכר, שכירות, מיסים</li>
+                            <li>עלויות יועצים מקצועיים</li>
+                            <li>הובלה הלוך וחזור</li>
+                            <li>ביטוח קבלנים וצד ג'</li>
+                            <li>ליווי מיוחד לדור ההורים</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+        </section>
+        
+    </main>
+    
+    <!-- Footer -->
+    <footer class="footer">
+        <p><span class="gold">עו"ד דוד מלניק</span> | משרד עורכי דין ונוטריונים</p>
+        <p style="margin-top: 0.5rem; font-size: 0.75rem;">מסמך זה מיועד לעיון בלבד ואינו מהווה ייעוץ משפטי | עדכון אחרון: ינואר 2026</p>
+    </footer>
+    
+    <script>
+        // Enable drag scrolling for timeline
+        const timeline = document.querySelector('.timeline-container');
+        let isDown = false;
+        let startX;
+        let scrollLeft;
+        
+        timeline.addEventListener('mousedown', (e) => {
+            isDown = true;
+            startX = e.pageX - timeline.offsetLeft;
+            scrollLeft = timeline.scrollLeft;
+        });
+        
+        timeline.addEventListener('mouseleave', () => {
+            isDown = false;
+        });
+        
+        timeline.addEventListener('mouseup', () => {
+            isDown = false;
+        });
+        
+        timeline.addEventListener('mousemove', (e) => {
+            if (!isDown) return;
+            e.preventDefault();
+            const x = e.pageX - timeline.offsetLeft;
+            const walk = (x - startX) * 2;
+            timeline.scrollLeft = scrollLeft - walk;
+        });
+    </script>
+    
+</body>
+</html>
